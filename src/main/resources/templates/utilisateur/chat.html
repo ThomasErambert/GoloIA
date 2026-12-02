@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{base :: layout(~{::main}, 'PAWLY')}">
+      th:replace="~{base :: layout(~{::main}, 'GOLO IA')}">
 
 <head></head>
 
@@ -29,7 +29,7 @@
                     aria-controls="sidebar" aria-label="Ouvrir le menu">
                 <i class="bi bi-list"></i>
             </button>
-            <div class="chat-topbar-actions">
+            <a class="golo-top-brand" th:href="@{/}">GOLO IA</a><div class="chat-topbar-actions">
                 <button type="button" class="icon-button" aria-label="Nouveautés" title="Bientôt disponible" disabled>
                     <i class="bi bi-stars"></i>
                 </button>
@@ -44,11 +44,11 @@
 
             <!-- CAS 1 : aucune conversation sélectionnée (page d'accueil + création) -->
             <div th:if="${conversation == null}" class="chat-welcome">
-                <svg class="welcome-paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#pawly-paw"/></svg>
-                <h1 class="wordmark wordmark--xl">PAWLY</h1>
-                <p class="chat-welcome-tagline">Votre compagnon IA, toujours à vos côtés !</p>
+                <div class="golo-hall" role="img" aria-label="Le hall du manoir GOLO IA"><span>LE MANOIR GOLO IA</span></div><img class="golo-welcome-mark" th:src="@{/img/golo-hat.svg}" alt="">
+                <h1 class="wordmark wordmark--xl">Bienvenue chez GOLO !</h1>
+                <p class="chat-welcome-tagline">Votre majordome numérique, à votre service.</p>
                 <div class="welcome-divider" aria-hidden="true">
-                    <svg class="paw-icon" viewBox="0 0 64 64"><use href="#pawly-paw"/></svg>
+                    <span aria-hidden="true">✦</span>
                 </div>
 
                 <form th:action="@{/conversations}" method="post" class="composer-form" data-chat-form>
@@ -66,7 +66,7 @@
                     <div class="composer">
                         <label class="visually-hidden" for="promptInput">Votre question</label>
                         <textarea id="promptInput" name="prompt" rows="1"
-                                  placeholder="Posez votre question à PAWLY..." required></textarea>
+                                  placeholder="Posez votre question à GOLO IA..." required></textarea>
                         <button class="composer-send" type="submit" aria-label="Envoyer">
                             <i class="bi bi-arrow-right"></i>
                         </button>
@@ -95,11 +95,11 @@
                      class="message">
                     <span th:if="${isUser}" class="message-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
                     <span th:unless="${isUser}" class="message-avatar avatar" aria-hidden="true">
-                        <img th:src="@{/img/pawly-avatar.png}" alt="">
+                        <img th:src="@{/img/golo-hat.svg}" alt="">
                     </span>
                     <div class="message-main">
                         <div class="message-author"
-                             th:text="${isUser} ? 'Vous' : (${conversation.modeleIA?.nom} ?: 'PAWLY')"></div>
+                             th:text="${isUser} ? 'Vous' : (${conversation.modeleIA?.nom} ?: 'GOLO IA')"></div>
                         <!-- Code Remplacer pour que le chat s'affiche mot par mot
                         <div class="message-content" th:text="${message.contenu}"></div>-->
                         <div class="message-content" th:attr="data-message-assistant=${!isUser}" th:text="${message.contenu}"></div>
@@ -116,7 +116,7 @@
                 <div class="composer">
                     <label class="visually-hidden" for="promptInput">Votre message</label>
                     <textarea id="promptInput" name="prompt" rows="1"
-                              placeholder="Posez votre question à PAWLY..." required></textarea>
+                              placeholder="Posez votre question à GOLO IA..." required></textarea>
                     <button class="composer-send" type="submit" aria-label="Envoyer">
                         <i class="bi bi-arrow-right"></i>
                     </button>
