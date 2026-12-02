@@ -44,8 +44,8 @@
 
             <!-- CAS 1 : aucune conversation sélectionnée (page d'accueil + création) -->
             <div th:if="${conversation == null}" class="chat-welcome">
-                <div class="golo-hall" role="img" aria-label="Le hall du manoir GOLO IA"><span>LE MANOIR GOLO IA</span></div><img class="golo-welcome-mark" th:src="@{/img/golo-hat.svg}" alt="">
-                <h1 class="wordmark wordmark--xl">Bienvenue chez GOLO !</h1>
+                <section class="golo-hall" aria-labelledby="hallTitle"><div class="hall-content"><div class="eyebrow">Bienvenue dans l’univers de GOLO</div><h1 id="hallTitle">Une rencontre vous attend derrière cette porte.</h1><p>Un assistant qui a du caractère, toujours prêt à vous accompagner.</p><a class="golo-primary" href="#office">✊ Frapper à la porte</a><p class="subtle">Toc, toc… GOLO vous attend !</p></div></section><div id="office" class="golo-office"><aside class="golo-character"><img th:src="@{/img/golo.webp}" alt="GOLO"><div><h2>Bienvenue chez moi !</h2><p>Installez-vous, je suis tout ouïe.</p></div></aside><div class="golo-panel">
+                <h1 class="wordmark wordmark--xl">Conversation avec GOLO</h1>
                 <p class="chat-welcome-tagline">Votre majordome numérique, à votre service.</p>
                 <div class="welcome-divider" aria-hidden="true">
                     <span aria-hidden="true">✦</span>
@@ -85,6 +85,7 @@
                         <i class="bi bi-mortarboard"></i> Aide-moi à apprendre
                     </button>
                 </div>
+                </div></div>
             </div>
 
             <!-- CAS 2 : historique des messages de la conversation active -->
@@ -95,7 +96,7 @@
                      class="message">
                     <span th:if="${isUser}" class="message-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
                     <span th:unless="${isUser}" class="message-avatar avatar" aria-hidden="true">
-                        <img th:src="@{/img/golo-hat.svg}" alt="">
+                        <img th:src="@{/img/golo.webp}" alt="">
                     </span>
                     <div class="message-main">
                         <div class="message-author"
