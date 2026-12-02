@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{base :: layout(~{::main}, 'PAWLY - Connexion')}">
+      th:replace="~{base :: layout(~{::main}, 'GOLO IA - Connexion')}">
 <body>
 <!--
     CONTRAT AVEC ChatBotController :
@@ -9,8 +9,8 @@
 -->
 <main th:fragment="main" class="auth-page">
     <section class="auth-card">
-        <span class="avatar avatar--lg"><img th:src="@{/img/pawly-avatar.png}" alt="Avatar PAWLY"></span>
-        <h1 class="wordmark wordmark--md">PAWLY</h1>
+        <span class="avatar avatar--lg"><img th:src="@{/img/golo.webp}" alt="Avatar GOLO IA"></span>
+        <h1 class="wordmark wordmark--md">GOLO IA</h1>
         <p class="auth-subtitle">Connectez-vous à votre compte</p>
 
         <div th:if="${erreur}" class="alert alert-danger pawly-alert" role="alert" th:text="${erreur}"></div>

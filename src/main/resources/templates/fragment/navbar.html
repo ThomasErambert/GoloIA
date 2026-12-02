@@ -8,18 +8,18 @@
       - conversation  : conversation affichée (null sur la page d'accueil)
 -->
 <aside th:fragment="sidebar" class="sidebar" id="sidebar" aria-label="Navigation du chat">
-    <a class="sidebar-brand" th:href="@{/}" aria-label="PAWLY - Nouveau chat">
-        <span class="avatar avatar--md"><img th:src="@{/img/pawly-avatar.png}" alt="Avatar PAWLY"></span>
-        <span class="wordmark wordmark--sm">PAWLY</span>
+    <a class="sidebar-brand" th:href="@{/}" aria-label="GOLO IA - Nouveau chat">
+        <span class="avatar avatar--md"><img th:src="@{/img/golo.webp}" alt="Avatar GOLO IA"></span>
+        <span class="wordmark wordmark--sm">GOLO IA</span>
     </a>
 
     <nav class="sidebar-nav">
         <a th:href="@{/}" class="sidebar-link sidebar-link--primary">
             <i class="bi bi-chat-dots"></i> Nouveau chat
-            <a th:href="@{/connexion}" class="sidebar-link">
+        </a>
+        <a th:href="@{/connexion}" class="sidebar-link">
                 <i class="bi bi-person"></i> Connexion
             </a>
-        </a>
     </nav>
 
     <div class="sidebar-section">
@@ -59,8 +59,8 @@
     </div>
 
     <footer class="sidebar-footer">
-        <strong>PAWLY</strong>
-        <span>Votre compagnon IA, toujours à vos côtés !</span>
+        <strong>GOLO IA</strong>
+        <span>Votre majordome numérique, à votre service.</span>
     </footer>
 
 </aside>

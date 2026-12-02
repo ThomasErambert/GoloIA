@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr"
       xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{base :: layout(~{::main}, 'PAWLY')}">
+      th:replace="~{base :: layout(~{::main}, 'GOLO IA')}">
 
 <head></head>
 
@@ -29,7 +29,7 @@
                     aria-controls="sidebar" aria-label="Ouvrir le menu">
                 <i class="bi bi-list"></i>
             </button>
-            <div class="chat-topbar-actions">
+            <a class="golo-top-brand" th:href="@{/}">GOLO IA</a><div class="chat-topbar-actions">
                 <button type="button" class="icon-button" aria-label="Nouveautés" title="Bientôt disponible" disabled>
                     <i class="bi bi-stars"></i>
                 </button>
@@ -44,11 +44,11 @@
 
             <!-- CAS 1 : aucune conversation sélectionnée (page d'accueil + création) -->
             <div th:if="${conversation == null}" class="chat-welcome">
-                <svg class="welcome-paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#pawly-paw"/></svg>
-                <h1 class="wordmark wordmark--xl">PAWLY</h1>
-                <p class="chat-welcome-tagline">Votre compagnon IA, toujours à vos côtés !</p>
+                <section class="golo-hall" aria-labelledby="hallTitle"><div class="hall-content"><div class="eyebrow">Bienvenue dans l’univers de GOLO</div><h1 id="hallTitle">Une rencontre vous attend derrière cette porte.</h1><p>Un assistant qui a du caractère, toujours prêt à vous accompagner.</p><a class="golo-primary" href="#office">✊ Frapper à la porte</a><p class="subtle">Toc, toc… GOLO vous attend !</p></div></section><div id="office" class="golo-office"><aside class="golo-character"><img th:src="@{/img/golo.webp}" alt="GOLO"><div><h2>Bienvenue chez moi !</h2><p>Installez-vous, je suis tout ouïe.</p></div></aside><div class="golo-panel">
+                <h1 class="wordmark wordmark--xl">Conversation avec GOLO</h1>
+                <p class="chat-welcome-tagline">Votre majordome numérique, à votre service.</p>
                 <div class="welcome-divider" aria-hidden="true">
-                    <svg class="paw-icon" viewBox="0 0 64 64"><use href="#pawly-paw"/></svg>
+                    <span aria-hidden="true">✦</span>
                 </div>
 
                 <form th:action="@{/conversations}" method="post" class="composer-form" data-chat-form>
@@ -66,7 +66,7 @@
                     <div class="composer">
                         <label class="visually-hidden" for="promptInput">Votre question</label>
                         <textarea id="promptInput" name="prompt" rows="1"
-                                  placeholder="Posez votre question à PAWLY..." required></textarea>
+                                  placeholder="Posez votre question à GOLO IA..." required></textarea>
                         <button class="composer-send" type="submit" aria-label="Envoyer">
                             <i class="bi bi-arrow-right"></i>
                         </button>
@@ -85,6 +85,7 @@
                         <i class="bi bi-mortarboard"></i> Aide-moi à apprendre
                     </button>
                 </div>
+                </div></div>
             </div>
 
             <!-- CAS 2 : historique des messages de la conversation active -->
@@ -95,11 +96,11 @@
                      class="message">
                     <span th:if="${isUser}" class="message-avatar" aria-hidden="true"><i class="bi bi-person"></i></span>
                     <span th:unless="${isUser}" class="message-avatar avatar" aria-hidden="true">
-                        <img th:src="@{/img/pawly-avatar.png}" alt="">
+                        <img th:src="@{/img/golo.webp}" alt="">
                     </span>
                     <div class="message-main">
                         <div class="message-author"
-                             th:text="${isUser} ? 'Vous' : (${conversation.modeleIA?.nom} ?: 'PAWLY')"></div>
+                             th:text="${isUser} ? 'Vous' : (${conversation.modeleIA?.nom} ?: 'GOLO IA')"></div>
                         <!-- Code Remplacer pour que le chat s'affiche mot par mot
                         <div class="message-content" th:text="${message.contenu}"></div>-->
                         <div class="message-content" th:attr="data-message-assistant=${!isUser}" th:text="${message.contenu}"></div>
@@ -116,7 +117,7 @@
                 <div class="composer">
                     <label class="visually-hidden" for="promptInput">Votre message</label>
                     <textarea id="promptInput" name="prompt" rows="1"
-                              placeholder="Posez votre question à PAWLY..." required></textarea>
+                              placeholder="Posez votre question à GOLO IA..." required></textarea>
                     <button class="composer-send" type="submit" aria-label="Envoyer">
                         <i class="bi bi-arrow-right"></i>
                     </button>
